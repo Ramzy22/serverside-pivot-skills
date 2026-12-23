@@ -9,7 +9,7 @@ description = "Turn a CSV, Parquet or Excel file into a checked, interactive piv
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{name = "Ramzy"}]
+authors = [{name = "ServerSide Pivot Labs", email = "serversidepivot@gmail.com"}]
 requires-python = ">=3.10"
 dependencies = [
     "serverside-pivot[streamlit]>=0.4.6,<0.5",

@@ -1,6 +1,6 @@
 {
   "name": "serverside-pivot-skills",
-  "owner": {"name": "Ramzy"},
+  "owner": {"name": "ServerSide Pivot Labs"},
   "metadata": {"description": "Skills for ServerSide Pivot."},
   "plugins": [
     {

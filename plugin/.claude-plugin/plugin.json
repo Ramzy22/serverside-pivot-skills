@@ -2,7 +2,7 @@
   "name": "serverside-pivot",
   "displayName": "ServerSide Pivot",
   "description": "Turn a data file into a checked, interactive pivot dashboard on your computer.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": {"name": "ServerSide Pivot Labs"},
   "homepage": "https://serversidepivot.github.io/plugin/",
   "repository": "https://github.com/serversidepivot/serverside-pivot-skills",

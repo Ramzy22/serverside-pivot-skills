@@ -1,6 +1,6 @@
 {
   "name": "serverside-pivot",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Turn a data file into a checked, interactive pivot dashboard on your computer.",
   "author": {"name": "ServerSide Pivot Labs"},
   "homepage": "https://serversidepivot.github.io/plugin/",
@@ -24,7 +24,7 @@
       "Turn this Excel file into a pivot table I can drill into.",
       "Build a pivot from sales.parquet with average price weighted by quantity."
     ],
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png"
+    "composerIcon": "./icon.png",
+    "logo": "./icon.png"
   }
 }

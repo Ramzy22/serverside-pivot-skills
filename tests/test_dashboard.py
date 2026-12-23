@@ -86,12 +86,15 @@ def test_values_show_the_decimals_they_need(tmp_path, monkeypatch, values, decim
     assert shown["decimalPlaces"] == decimals
 
 
-def test_the_plugin_installs_this_version():
-    plugin = Path(__file__).parents[1] / "plugin"
-    skill = (plugin / "skills" / "file-to-pivot-dashboard" / "SKILL.md").read_text(encoding="utf-8")
+def test_both_plugins_run_this_version():
+    root = Path(__file__).parents[1]
+    skill = (root / "codex" / "skills" / "file-to-pivot-dashboard" / "SKILL.md").read_text(encoding="utf-8")
     assert f"pip install serverside-pivot-apps=={__version__}`" in skill
-    for folder in (".claude-plugin", ".codex-plugin"):
-        assert json.loads((plugin / folder / "plugin.json").read_text(encoding="utf-8"))["version"] == __version__
+    project = (root / "plugin" / "pyproject.toml").read_text(encoding="utf-8")
+    assert f'"serverside-pivot-apps=={__version__}"' in project
+    versions = [json.loads((root / file).read_text(encoding="utf-8"))["version"]
+                for file in ("plugin/.claude-plugin/plugin.json", "codex/.codex-plugin/plugin.json")]
+    assert versions[0] == versions[1] and f'version = "{versions[0]}"' in project
 
 
 def test_streamlit_sends_no_usage_statistics(tmp_path):

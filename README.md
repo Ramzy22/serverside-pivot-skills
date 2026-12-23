@@ -46,4 +46,19 @@ python -m pip install -e ".[dev]"
 python -m pytest -n auto
 ```
 
-MIT licensed.
+## Privacy
+
+The plugin runs on your computer. It has no server, no account and no analytics, and sends us nothing.
+
+- **What it reads:** the data file you name, to build your dashboard and check its totals.
+- **What it keeps:** a folder on your computer with the columns you chose, the settings and your file's location. Delete the folder to remove them.
+- **Who else sees data:** your coding agent reads the column names, a few example values and the totals, under its own provider's terms.
+- **Network:** installing the packages contacts PyPI. The dashboard contacts no outside address.
+
+## Support
+
+[Open an issue](https://github.com/Ramzy22/serverside-pivot-skills/issues). Please describe the problem with made-up data.
+
+## Terms
+
+Free and open source, under the [MIT licence](LICENSE), without warranty.

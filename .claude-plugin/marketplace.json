@@ -1,0 +1,12 @@
+{
+  "name": "serverside-pivot-skills",
+  "owner": {"name": "Ramzy"},
+  "metadata": {"description": "Skills for ServerSide Pivot."},
+  "plugins": [
+    {
+      "name": "serverside-pivot",
+      "source": "./",
+      "description": "Turn a data file into a checked, interactive pivot dashboard on your computer."
+    }
+  ]
+}

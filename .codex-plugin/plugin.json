@@ -1,0 +1,30 @@
+{
+  "name": "serverside-pivot",
+  "version": "0.1.0",
+  "description": "Turn a data file into a checked, interactive pivot dashboard on your computer.",
+  "author": {"name": "Ramzy"},
+  "homepage": "https://ramzy22.github.io/serverside_pivot/plugin/",
+  "repository": "https://github.com/Ramzy22/serverside-pivot-skills",
+  "license": "MIT",
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "ServerSide Pivot",
+    "shortDescription": "Pivot dashboards from files",
+    "longDescription": "Turn a CSV, Excel or Parquet file into an interactive pivot dashboard on your computer. The skill asks about ambiguous dates and numbers, and checks the pivot's totals against your file. It needs Python 3.10 or later, and asks before installing its open-source packages from PyPI.",
+    "developerName": "Ramzy",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://ramzy22.github.io/serverside_pivot/plugin/",
+    "supportURL": "https://github.com/Ramzy22/serverside-pivot-skills/issues",
+    "privacyPolicyURL": "https://ramzy22.github.io/serverside_pivot/plugin/#privacy",
+    "termsOfServiceURL": "https://ramzy22.github.io/serverside_pivot/plugin/#terms",
+    "defaultPrompt": [
+      "Make an interactive dashboard from orders.csv, by region and month.",
+      "Turn this Excel file into a pivot table I can drill into.",
+      "Build a pivot from sales.parquet with average price weighted by quantity."
+    ],
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}

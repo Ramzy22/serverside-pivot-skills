@@ -1,0 +1,44 @@
+{
+  "currency": "USD",
+  "before": "100000.00",
+  "after": "100000.00",
+  "net": "0.00",
+  "positive": "12000.00",
+  "negative": "-12000.00",
+  "absolute": "24000.00",
+  "unchanged": 3,
+  "differences": [
+    {
+      "order_id": "001",
+      "region": "North",
+      "status": "changed",
+      "before": "30000.00",
+      "after": "38000.00",
+      "delta": "8000.00"
+    },
+    {
+      "order_id": "002",
+      "region": "South",
+      "status": "changed",
+      "before": "25000.00",
+      "after": "20000.00",
+      "delta": "-5000.00"
+    },
+    {
+      "order_id": "003",
+      "region": "East",
+      "status": "removed",
+      "before": "7000.00",
+      "after": null,
+      "delta": "-7000.00"
+    },
+    {
+      "order_id": "007",
+      "region": "South",
+      "status": "added",
+      "before": null,
+      "after": "4000.00",
+      "delta": "4000.00"
+    }
+  ]
+}

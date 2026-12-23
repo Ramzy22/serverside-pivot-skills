@@ -1,0 +1,7 @@
+order_id,region,category,amount_usd
+007,South,Software,4000.00
+006,East,Software,8000.00
+005,North,Services,12000.00
+004,West,Software,18000.00
+002,South,Services,20000.00
+001,North,Software,38000.00

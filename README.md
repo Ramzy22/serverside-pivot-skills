@@ -11,13 +11,13 @@ It is built on [ServerSide Pivot](https://github.com/Ramzy22/serverside_pivot), 
 In Claude Code:
 
 ```
-/plugin install serverside-pivot --marketplace Ramzy22/serverside-pivot-skills
+/plugin install serverside-pivot --marketplace serversidepivot/serverside-pivot-skills
 ```
 
 In Codex:
 
 ```sh
-codex plugin marketplace add Ramzy22/serverside-pivot-skills
+codex plugin marketplace add serversidepivot/serverside-pivot-skills
 codex plugin add serverside-pivot@serverside-pivot-skills
 ```
 
@@ -57,7 +57,7 @@ The plugin runs on your computer. It has no server, no account and no analytics,
 
 ## Support
 
-[Open an issue](https://github.com/Ramzy22/serverside-pivot-skills/issues). Please describe the problem with made-up data.
+[Open an issue](https://github.com/serversidepivot/serverside-pivot-skills/issues). Please describe the problem with made-up data.
 
 ## Terms
 

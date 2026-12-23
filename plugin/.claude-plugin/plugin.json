@@ -1,10 +1,11 @@
 {
   "name": "serverside-pivot",
+  "displayName": "ServerSide Pivot",
   "description": "Turn a data file into a checked, interactive pivot dashboard on your computer.",
   "version": "0.1.1",
   "author": {"name": "ServerSide Pivot Labs"},
-  "homepage": "https://serversidepivot.github.io/",
-  "repository": "https://github.com/Ramzy22/serverside-pivot-skills",
+  "homepage": "https://serversidepivot.github.io/plugin/",
+  "repository": "https://github.com/serversidepivot/serverside-pivot-skills",
   "license": "MIT",
   "keywords": ["pivot-table", "dashboard", "csv", "excel", "parquet", "streamlit", "duckdb"]
 }

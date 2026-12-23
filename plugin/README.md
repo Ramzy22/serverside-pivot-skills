@@ -6,4 +6,4 @@ Ask for a dashboard from a CSV, Excel or Parquet file. The skill asks about date
 
 It needs Python 3.10 or later, and asks before installing its open-source packages from PyPI.
 
-Privacy, support, terms and the source code: https://github.com/Ramzy22/serverside-pivot-skills
+Privacy, support, terms and the source code: https://github.com/serversidepivot/serverside-pivot-skills

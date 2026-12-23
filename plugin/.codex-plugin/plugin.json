@@ -1,6 +1,6 @@
 {
   "name": "serverside-pivot",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turn a data file into a checked, interactive pivot dashboard on your computer.",
   "author": {"name": "ServerSide Pivot Labs"},
   "homepage": "https://serversidepivot.github.io/plugin/",
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "ServerSide Pivot",
     "shortDescription": "Pivot dashboards from files",
-    "longDescription": "Turn a CSV, Excel or Parquet file into an interactive pivot dashboard on your computer. The skill asks about ambiguous dates and numbers, and checks the pivot's totals against your file. It needs Python 3.10 or later, and asks before installing its open-source packages from PyPI.",
+    "longDescription": "Turn a CSV, Excel or Parquet file into an interactive pivot dashboard on your computer. The skill asks about ambiguous dates and numbers, and checks the pivot's totals against your file. It uses the open-source pivot-app command, which you install from PyPI with Python 3.10 or later.",
     "developerName": "ServerSide Pivot Labs",
     "category": "Productivity",
     "capabilities": [],
@@ -24,7 +24,7 @@
       "Turn this Excel file into a pivot table I can drill into.",
       "Build a pivot from sales.parquet with average price weighted by quantity."
     ],
-    "composerIcon": "./icon.png",
-    "logo": "./icon.png"
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
   }
 }

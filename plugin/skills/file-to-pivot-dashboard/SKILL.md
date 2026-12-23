@@ -5,19 +5,20 @@ description: Turn a CSV, Parquet or Excel file into an interactive pivot dashboa
 
 # File to pivot dashboard
 
-The plugin's `pivot` tools read the file, write a small Streamlit project and compare its totals with the file. You write a JSON config. Do not write the dashboard's code yourself, and do not load the file into the conversation.
+`pivot-app` reads the file, writes a small Streamlit project and compares its totals with the file. You write a JSON config. Do not write the dashboard's code yourself, and do not load the file into the conversation.
 
-If the `pivot` tools are missing, their server could not start. It needs [uv](https://docs.astral.sh/uv/) and Python 3.10 or later on the user's computer: say so and stop. Do not install anything or run the engine another way. Every path given to a tool is absolute.
+Needs a shell on the user's computer. If you have none, say so and stop.
 
 ## Steps
 
-1. **Ask first.** The first use downloads the pivot engine's open-source packages from PyPI. Unless the user has used these tools before, tell them and wait for their yes.
-2. **Inspect.** `inspect_file` returns the columns, open questions and a proposed config. If an Excel file has several sheets, ask the user which one and stop there until they answer, then pass `sheet`. Do not build one dashboard per sheet unless they ask for it.
+1. **Check.** If `pivot-app --version` fails, do not install it. Give the user this command to run, with Python 3.10 or later, and wait:
+   `python -m pip install serverside-pivot-apps==0.1.1`
+2. **Inspect.** `pivot-app inspect FILE` prints the columns, open questions and a proposed config. If an Excel file has several sheets, ask the user which one and stop there until they answer, then add `--sheet NAME`. Do not build one dashboard per sheet unless they ask for it.
 3. **Ask.** Put every item of `questions` to the user, in one message, and wait for the answers before building. Do not answer them yourself: each one changes the totals. Also confirm which columns group the rows and which number matters, unless the user already said so.
 4. **Write the config.** Save `proposed_config`, with the user's answers, as a `.json` file next to the data.
-5. **Build.** Call `build_dashboard` with the config and a new folder. It checks the totals at the end. Pass `replace` only for a dashboard it made before.
-6. **Report.** Give the row count and the grand totals returned by the build, and say they match the file.
-7. **Open.** `open_dashboard` returns the dashboard's address. Pass another `port` if 8501 is taken. It runs until `stop_dashboard` or the end of the session; `open_dashboard` opens it again later.
+5. **Build.** `pivot-app build CONFIG.json FOLDER`. It checks the totals at the end. Use a new folder, or `--replace` for one it made before.
+6. **Report.** Give the row count and the grand totals printed by the build, and say they match the file.
+7. **Open.** `pivot-app serve FOLDER` runs until stopped, so start it in the background. The dashboard is at http://127.0.0.1:8501. Use `--port` if that port is taken.
 
 ## Config
 

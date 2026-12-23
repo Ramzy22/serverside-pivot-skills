@@ -4,17 +4,16 @@ Ask for a dashboard from a CSV, Excel or Parquet file. The skill asks about date
 
 > Make an interactive dashboard from orders.csv, by region and month.
 
+## Before you start
+
+Install the open-source `pivot-app` command yourself, with Python 3.10 or later:
+
+```sh
+python -m pip install serverside-pivot-apps==0.1.1
+```
+
 ## What it runs
 
-One MCP server, `pivot`, on your computer. All the plugin's code runs in it:
-
-| Tool | What it does |
-|---|---|
-| `inspect_file` | Reads the data file you name and describes its columns |
-| `build_dashboard` | Writes the dashboard to a folder and checks its totals |
-| `open_dashboard` | Shows the dashboard on 127.0.0.1, for this computer only |
-| `stop_dashboard` | Stops it |
-
-It needs [uv](https://docs.astral.sh/uv/) and Python 3.10 or later. The first use downloads open-source packages from PyPI, and Claude asks you before that. Their exact versions and hashes are in `uv.lock`. Your data stays on your computer: the server sends it nowhere.
+The plugin is one skill, in Markdown. It contains no code, no hooks and no MCP server, and installs nothing. When you ask for a dashboard, Claude runs the `pivot-app` command you installed: `inspect` reads the file you name, `build` writes the dashboard to a folder, and `serve` shows it on 127.0.0.1, for your computer only. Your data is sent nowhere.
 
 Privacy, support, terms and the source code: https://github.com/serversidepivot/serverside-pivot-skills

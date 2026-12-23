@@ -12,7 +12,7 @@ Needs Python 3.10 or later and a shell on the user's computer. If you have neith
 ## Steps
 
 1. **Install.** If `pivot-app --version` fails, ask the user before installing. Then, in a virtual environment:
-   `python -m pip install serverside-pivot-apps==0.1.0`
+   `python -m pip install serverside-pivot-apps==0.1.1`
 2. **Inspect.** `pivot-app inspect FILE` prints the columns, open questions and a proposed config. If an Excel file has several sheets, ask the user which one and stop there until they answer, then add `--sheet NAME`. Do not build one dashboard per sheet unless they ask for it.
 3. **Ask.** Put every item of `questions` to the user, in one message, and wait for the answers before building. Do not answer them yourself: each one changes the totals. Also confirm which columns group the rows and which number matters, unless the user already said so.
 4. **Write the config.** Save `proposed_config`, with the user's answers, as a `.json` file next to the data.
@@ -46,7 +46,7 @@ Needs Python 3.10 or later and a shell on the user's computer. If you have neith
 - `decimal_mark` is `","` for numbers such as `1.234,56`.
 - `agg`: `sum`, `count`, `count_distinct`, `avg`, `min`, `max`, `median`, `weighted_avg` (needs `weight`).
 - Never add up a rate, a price or a percentage. Use `avg`, or `weighted_avg` with the column the user names.
-- `format`: `currency:$` or `currency:€` (the text after the colon is shown as it is), `percent` (0.25 shows as 25%), `fixed:2` or `compact`. Leave it out if the currency is unknown.
+- `format`: `currency:$` or `currency:€` (the text after the colon is shown as it is), `percent` (0.25 shows as 25.00%), `fixed:2` or `compact`. Leave it out if the currency is unknown. All values share one number of decimals, so a count next to an average shows `12.00`.
 - `key` makes the build stop on missing or repeated records. Leave it out when one record can take several rows.
 
 ## When it stops

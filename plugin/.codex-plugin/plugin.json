@@ -1,6 +1,6 @@
 {
   "name": "serverside-pivot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turn a data file into a checked, interactive pivot dashboard on your computer.",
   "author": {"name": "Ramzy"},
   "homepage": "https://ramzy22.github.io/serverside_pivot/",

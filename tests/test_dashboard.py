@@ -10,6 +10,7 @@ import sys
 import time
 import urllib.request
 from decimal import Decimal
+from pathlib import Path
 
 import duckdb
 import pyarrow.parquet as pq
@@ -17,6 +18,7 @@ import pytest
 import streamlit_serverside_pivot
 from test_source import FIXTURES, SPEC
 
+from pivot_app import __version__
 from pivot_app.build import build
 from pivot_app.check import check
 from pivot_app.cli import main
@@ -59,17 +61,37 @@ def test_every_aggregation_with_nulls_and_shuffled_rows(tmp_path):
 
 
 @pytest.mark.parametrize(("values", "decimals"), [
-    ([{"agg": "sum", "format": "currency:$"}], 2),
-    ([{"agg": "avg", "format": "fixed:4"}], 4),
-    ([{"agg": "sum", "format": "percent"}], 0),
-    ([{"agg": "sum"}, {"agg": "count"}], 0),
+    (["amount sum currency:$"], 2),
+    (["price sum"], 2),
+    (["qty sum"], 0),
+    (["qty avg"], 2),
+    (["amount sum compact"], 1),
+    (["rate avg percent"], 2),
+    (["amount sum", "id count"], 0),  # A count must not show cents.
+    (["price avg", "qty sum", "rate avg"], 2),  # Without decimals, an average rate of 0.05 shows as 0.
+    (["price avg fixed:4", "id count"], 4),
 ])
-def test_amounts_show_their_cents_and_counts_do_not(tmp_path, monkeypatch, values, decimals):
+def test_values_show_the_decimals_they_need(tmp_path, monkeypatch, values, decimals):
+    (tmp_path / "sales.csv").write_text("id,amount,price,qty,rate\na,1234.50,44.49,3,0.0503\nb,10.05,1.2,4,0.049\n", encoding="utf-8")
+    config = {
+        "version": 1, "title": "Sales", "source": {"file": "sales.csv"}, "rows": ["id"],
+        "columns": {"id": {"type": "text"}, "amount": {"type": "decimal", "scale": 2}, "price": {"type": "number"},
+                    "qty": {"type": "integer"}, "rate": {"type": "number"}},
+        "values": [dict(zip(("field", "agg", "format"), value.split())) for value in values],
+    }
     shown = {}
     monkeypatch.setattr(streamlit_serverside_pivot, "st_serverside_pivot", lambda *_, **props: shown.update(props))
-    build({**SPEC, "values": [{"field": "amount_usd", **value} for value in values]}, FIXTURES, tmp_path / "app")
+    build(config, tmp_path, tmp_path / "app")
     runpy.run_path(str(tmp_path / "app" / "dashboard.py"))
     assert shown["decimalPlaces"] == decimals
+
+
+def test_the_plugin_installs_this_version():
+    plugin = Path(__file__).parents[1] / "plugin"
+    skill = (plugin / "skills" / "file-to-pivot-dashboard" / "SKILL.md").read_text(encoding="utf-8")
+    assert f"pip install serverside-pivot-apps=={__version__}`" in skill
+    for folder in (".claude-plugin", ".codex-plugin"):
+        assert json.loads((plugin / folder / "plugin.json").read_text(encoding="utf-8"))["version"] == __version__
 
 
 def test_streamlit_sends_no_usage_statistics(tmp_path):

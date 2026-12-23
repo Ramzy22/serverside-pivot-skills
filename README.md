@@ -37,7 +37,7 @@ pivot-app build orders.json dashboard # writes the dashboard and checks its tota
 pivot-app serve dashboard             # http://127.0.0.1:8501
 ```
 
-The config format is in [the skill](skills/file-to-pivot-dashboard/SKILL.md#config).
+The config format is in [the skill](plugin/skills/file-to-pivot-dashboard/SKILL.md#config).
 
 ## Development
 

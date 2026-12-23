@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "serverside-pivot",
-      "source": "./",
+      "source": "./plugin",
       "description": "Turn a data file into a checked, interactive pivot dashboard on your computer."
     }
   ]

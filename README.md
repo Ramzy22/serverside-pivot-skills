@@ -2,7 +2,7 @@
 
 Ask your coding agent for a dashboard from a data file, and get a real pivot table: groups that open, filters, charts and Excel export, with every total checked against the file. It runs on your computer.
 
-It is built on [ServerSide Pivot](https://github.com/Ramzy22/serverside_pivot), an open-source pivot engine for Streamlit, Dash and React.
+It is built on [ServerSide Pivot](https://github.com/serversidepivot/serverside_pivot), an open-source pivot engine for Streamlit, Dash and React.
 
 > Make an interactive dashboard from orders.csv, by region and month.
 
